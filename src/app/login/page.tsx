@@ -76,7 +76,7 @@ const LoginPage = () => {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex w-full max-w-sm flex-col gap-5 rounded-lg border border-gray-200 bg-white p-6"
+            className="flex w-full max-w-sm flex-col gap-5 rounded-lg border border-gray-200 bg-white p-6 text-gray-900"
       >
         <h1 className="text-2xl font-bold">Log in</h1>
 
