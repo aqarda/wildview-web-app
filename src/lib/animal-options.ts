@@ -15,7 +15,7 @@ import { animalCategories } from "@/lib/validation/animal";
 
 // ---------- Allowed values ----------
 
-// Categories come from Member 1's animal form rules, so the filter and the form always match
+// Categories come from the animal form rules in validation/animal.ts, so the filter and the form always match
 export const CATEGORIES = animalCategories;
 
 // Conservation statuses from the IUCN Red List, from safest to most at risk

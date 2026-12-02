@@ -54,7 +54,7 @@ function check(label, result) {
   }
 }
 
-// Member 2's tables may not exist yet. Their checks are skipped until they do.
+// The schedule, favourites and seen list tables may not exists yet. Their checks are skipped until they do
 async function tableExists(client, table) {
   const { error } = await client.from(table).select("*").limit(1);
   return !error || !["PGRST205", "42P01"].includes(error.code);
