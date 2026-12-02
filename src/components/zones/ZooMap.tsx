@@ -25,7 +25,7 @@ export default function ZooMap({ zones }: ZooMapProps) {
     <div
       role="img"
       aria-label={`Zoo map showing ${zonesOnMap.length} zones`}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-green-200 bg-green-100 sm:aspect-[16/9]"
+      className="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-green-200 bg-green-100 sm:aspect-aspect-video"
     >
       {/* Walking path and pond, drawn behind the markers */}
       <svg

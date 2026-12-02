@@ -73,7 +73,7 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
 
       <article className="mt-4 grid gap-8 md:grid-cols-2">
         {/* Photo */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-100">
+        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-zinc-100">
           {animal.image_url ? (
             <Image
               src={animal.image_url}

@@ -31,7 +31,7 @@ export default function AnimalCard({ animal }: AnimalCardProps) {
       className="group flex w-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-green-700"
     >
       {/* Photo */}
-      <div className="relative aspect-[4/3] bg-zinc-100">
+      <div className="relative aspect-4/3 bg-zinc-100">
         {animal.image_url ? (
           <Image
             src={animal.image_url}
