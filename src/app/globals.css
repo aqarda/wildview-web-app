@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
+/*
+ * WildView - Global Theme
+ * Member 2 - Group 8
+ *
+ * Light and dark mode colours used across the website.
+ */
+
+/* Light mode colours */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f8faf7;
+  --foreground: #1f2937;
+
+  --primary: #166534;
+  --primary-dark: #14532d;
+
+  --surface: #ffffff;
+  --border: #d1d5db;
+  --muted: #6b7280;
 }
 
+/* Dark mode colours */
+.dark {
+  color-scheme: dark;
+
+  --background: #111c17;
+  --foreground: #f3f7f4;
+
+  --primary: #86efac;
+  --primary-dark: #14532d;
+
+  --surface: #1d2b23;
+  --border: #374a40;
+  --muted: #a8b9ad;
+}
+
+/* Make our colours available to Tailwind */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Default styling */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
