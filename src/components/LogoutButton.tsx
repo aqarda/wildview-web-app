@@ -42,7 +42,7 @@ const LogoutButton = () => {
       type="button"
       onClick={handleLogout}
       disabled={sending}
-      className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-100 disabled:opacity-50"
+      className="rounded border border-white/60 px-3 py-2 text-sm hover:bg-green-700 disabled:opacity-50"
     >
       {sending ? "Logging out..." : "Log out"}
     </button>
