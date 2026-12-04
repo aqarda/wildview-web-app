@@ -4,7 +4,7 @@
  * WildView - Global Theme
  * Member 2 - Group 8
  *
- * Light and dark mode colours used across the website.
+ *colours used across the website.
  */
 
 /* Light mode colours */
@@ -20,21 +20,6 @@
   --surface: #ffffff;
   --border: #d1d5db;
   --muted: #6b7280;
-}
-
-/* Dark mode colours */
-.dark {
-  color-scheme: dark;
-
-  --background: #111c17;
-  --foreground: #f3f7f4;
-
-  --primary: #86efac;
-  --primary-dark: #14532d;
-
-  --surface: #1d2b23;
-  --border: #374a40;
-  --muted: #a8b9ad;
 }
 
 /* Make our colours available to Tailwind */
