@@ -2,11 +2,11 @@
  * Fernando Lopez (Member 1) - Group 8
  * Dec 4, 2026
  *
- * This file holds the settings and one helper for animal photos stored in Supabase Storage.
- * It lists the bucket name, the biggest file size allowed and the image types allowed, so the form and the API use the same values.
- * getPhotoPath takes a photo's public link, which is what the animals table saves in image_url.
- * It finds the part of the link after the bucket name, which is the file's path inside the bucket.
- * It gives back that path so the photo can be deleted, or null if the link is empty or does not point to our bucket.
+ * This file holds the settings for animal photos in Supabase Storage.
+ * It lists the bucket name, the size limit and the allowed image types.
+ * getPhotoPath takes a photo's public link from image_url.
+ * It gives back the file's path in the bucket so the photo can be deleted.
+ * It gives back null if the link is empty or not from our bucket.
  */
 
 // photo settings, these match the bucket made in supabase/storage.sql
