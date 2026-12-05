@@ -6,6 +6,7 @@
  * Its inputs are the animal id from the URL, and for PUT and PATCH the new details sent as JSON in the request body.
  * GET is open to everyone and sends back the animal with its zone, while PUT, PATCH and DELETE stop right away if the user is not an admin.
  * PUT replaces the whole animal so every required field must be sent, and PATCH only changes the fields that are sent.
+ * DELETE also removes the animal's photo from Supabase Storage.
  * Each request sends back the animal or a success message, or an error like 400 for a bad id, 404 if the animal does not exist and 409 for a duplicate name.
  */
 
@@ -13,6 +14,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { PHOTO_BUCKET, getPhotoPath } from "@/lib/photos";
 import { animalSchema, animalUpdateSchema } from "@/lib/validation/animal";
 
 // props
@@ -132,7 +134,7 @@ export const DELETE = async (request: Request, { params }: RouteParams) => {
     .from("animals")
     .delete()
     .eq("id", animalId)
-    .select("id");
+    .select("id, image_url");
 
   if (error) {
     return NextResponse.json(
@@ -144,6 +146,12 @@ export const DELETE = async (request: Request, { params }: RouteParams) => {
   // an empty result means the animal was not found
   if (data.length === 0) {
     return NextResponse.json({ error: "Animal not found." }, { status: 404 });
+  }
+
+  // removes the animal's photo too, the animal is already gone so a failure here is ignored
+  const photoPath = getPhotoPath(data[0].image_url);
+  if (photoPath) {
+    await supabase.storage.from(PHOTO_BUCKET).remove([photoPath]);
   }
 
   return NextResponse.json({ message: "Animal deleted." });
