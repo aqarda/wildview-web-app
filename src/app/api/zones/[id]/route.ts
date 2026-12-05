@@ -110,6 +110,24 @@ export async function DELETE(_request: NextRequest, { params }: RouteParams) {
       return notAllowed;
     }
 
+        // Count the animals in this zone first. The database would let the zone be deleted and
+    // leave its animals without a zone, so we stop it here instead.
+    const { count, error: countError } = await supabase
+      .from("animals")
+      .select("id", { count: "exact", head: true })
+      .eq("zone_id", zoneId);
+
+    if (countError) {
+      throw countError;
+    }
+
+    if (count && count > 0) {
+      return NextResponse.json(
+        { error: "This zone still has animals in it. Move them to another zone first." },
+        { status: 409 },
+      );
+    }
+
     const { data: deletedRows, error } = await supabase
       .from("zones")
       .delete()
@@ -117,13 +135,6 @@ export async function DELETE(_request: NextRequest, { params }: RouteParams) {
       .select("id");
 
     if (error) {
-      // 23503 means animals still point to this zone, so the database will not delete it
-      if (error.code === "23503") {
-        return NextResponse.json(
-          { error: "This zone still has animals in it. Move them to another zone first." },
-          { status: 409 },
-        );
-      }
       throw error;
     }
 
