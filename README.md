@@ -185,3 +185,18 @@ scripts/              Test scripts (security rules, load and concurrent-write te
 Patrick Bouley, John Leandro Loyao, Fernando Lopez Areal-Serrano
 
 ## Photo credits
+
+All animal photos are from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license).
+
+| Animal | Photographer | Source |
+| --- | --- | --- |
+| Western Lowland Gorilla | Laura Seaman | [Unsplash](https://unsplash.com/photos/black-gorilla-under-green-leaves-j-LQfH_zjX8) |
+| Masai Giraffe | Hongbin | [Unsplash](https://unsplash.com/photos/a-giraffe-walking-through-a-grassy-field-with-mountains-in-the-background-6U0pMgNRvVI) |
+| Common Hippopotamus | Tim De Pauw | [Unsplash](https://unsplash.com/photos/hippopotamus-lying-on-surface-near-body-of-water-SBYsc1gsA-M) |
+| African Lion | Uday Kiran | [Unsplash](https://unsplash.com/photos/brown-lion-on-brown-grass-field-during-daytime-NdUY-PhdY4Y) |
+| Moose | Shivam Kumar | [Unsplash](https://unsplash.com/photos/black-moose-lying-on-field-during-daytime-MVIqwQvkwG4) |
+| King Penguin | Joshua Bergmark | [Unsplash](https://unsplash.com/photos/a-king-penguin-stands-tall-against-a-natural-backdrop-dI0AflEvdpk) |
+| Gentoo Penguin | William Warby | [Unsplash](https://unsplash.com/photos/a-penguin-is-standing-on-a-rocky-area-mlDxrRUuDxc) |
+| Humboldt Penguin | Robert Schwarz | [Unsplash](https://unsplash.com/photos/a-couple-of-penguins-standing-next-to-each-other-dnriWIh7WRc) |
+| Red Panda | Xiangkun Zhu | [Unsplash](https://unsplash.com/photos/a-red-panda-on-a-tree-branch-HKyOAZkFzRM) |
+| Snow Leopard | Robert Sachowski | [Unsplash](https://unsplash.com/photos/a-close-up-of-a-snow-leopard-on-a-tree-branch-HFIvhaOcHVA) |
