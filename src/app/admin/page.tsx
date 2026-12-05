@@ -174,15 +174,18 @@ export default async function AdminDashboard() {
             </p>
           </Link>
 
-          <div className="rounded-lg border border-border bg-surface p-6">
-            <h3 className="text-xl font-semibold text-foreground">
+          <Link
+            href="/admin/staff"
+            className="rounded-lg border border-border bg-surface p-6 transition hover:shadow-md"
+          >
+            <h3 className="text-xl font-semibold text-primary">
               Staff Schedules
             </h3>
 
             <p className="mt-2 text-muted">
-              Staff schedule management will be added later.
+              View and manage employee shifts and zoo assignments.
             </p>
-          </div>
+          </Link>
         </div>
       </section>
     </div>
