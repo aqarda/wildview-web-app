@@ -43,8 +43,9 @@ export type AnimalDetails = AnimalSummary & {
 
 export type FeedingTime = {
   id: number;
-  feed_time: string;
-  food: string | null;
+  day_of_week: string;
+  feeding_time: string;
+  notes: string | null;
 };
 
 export type AnimalSearch = {
@@ -83,7 +84,9 @@ export async function findAnimals(
   const { page, limit } = options;
 
   // count: "exact" also returns how many animals match in total, for the page buttons
-  let query = supabase.from("animals").select(SUMMARY_COLUMNS, { count: "exact" });
+  let query = supabase
+    .from("animals")
+    .select(SUMMARY_COLUMNS, { count: "exact" });
 
   // Add only the filters the visitor picked
   // The search looks for the text anywhere in the name, species, habitat or diet,
@@ -151,19 +154,20 @@ export async function findAnimalById(
   return data;
 }
 
-// Returns an animal's feeding times from earliest to latest
+// Returns an animal's feeding times from earliest to latest.
 export async function findFeedingTimes(
   supabase: SupabaseClient,
   animalId: number,
 ): Promise<FeedingTime[]> {
   const { data, error } = await supabase
     .from("feeding_times")
-    .select("id, feed_time, food")
+    .select("id, day_of_week, feeding_time, notes")
     .eq("animal_id", animalId)
-    .order("feed_time", { ascending: true })
+    .order("feeding_time", { ascending: true })
     .overrideTypes<FeedingTime[], { merge: false }>();
 
-  // Feeding times are extra information, so the animal page still shows if this fails
+  // Feeding times are extra information.
+  // The animal page can still load if this query fails.
   if (error) {
     console.error("Could not load feeding times:", error.message);
     return [];

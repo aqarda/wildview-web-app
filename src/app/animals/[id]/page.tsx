@@ -19,6 +19,7 @@ import { createClient } from "@/lib/supabase/server";
 import { findAnimalById, findFeedingTimes } from "@/lib/animals";
 import { STATUS_COLOURS } from "@/lib/animal-options";
 import { parseId } from "@/lib/parse-id";
+import FavouriteButton from "@/components/animals/FavoriteButton";
 
 type AnimalPageProps = {
   params: Promise<{ id: string }>;
@@ -51,8 +52,38 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
     notFound();
   }
 
+  // Check whether the visitor is signed in.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Assume the animal is not saved until we check Supabase.
+  let isFavorite = false;
+
+  if (user) {
+    // Look for this animal in the current user's favourites.
+    const { data: favourite, error: favouriteError } = await supabase
+      .from("favourites")
+      .select("animal_id")
+      .eq("user_id", user.id)
+      .eq("animal_id", animalId)
+      .maybeSingle();
+
+    if (favouriteError) {
+      console.error("Could not load favourite status:", favouriteError.message);
+
+      throw new Error(
+        `Failed to load favourite status: ${favouriteError.message}`,
+      );
+    }
+
+    // A matching record means the animal is already saved.
+    isFavorite = favourite !== null;
+  }
+
   const statusColour =
-    (animal.conservation_status && STATUS_COLOURS[animal.conservation_status]) ||
+    (animal.conservation_status &&
+      STATUS_COLOURS[animal.conservation_status]) ||
     "bg-zinc-100 text-zinc-700";
 
   // Facts shown in the list. Empty values are left out.
@@ -67,7 +98,10 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
-      <Link href="/animals" className="text-sm font-medium text-green-700 hover:underline">
+      <Link
+        href="/animals"
+        className="text-sm font-medium text-green-700 hover:underline"
+      >
         Back to all animals
       </Link>
 
@@ -93,7 +127,17 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
         {/* Name, badges and facts */}
         <div>
           <h1 className="text-3xl font-bold">{animal.name}</h1>
-          {animal.species && <p className="mt-1 text-lg italic opacity-80">{animal.species}</p>}
+          {animal.species && (
+            <p className="mt-1 text-lg italic opacity-80">{animal.species}</p>
+          )}
+          {/* Let signed-in users save or remove this animal. */}
+          <div className="mt-4">
+            <FavouriteButton
+              animalId={animalId}
+              isSignedIn={user !== null}
+              initialFavorite={isFavorite}
+            />
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             {animal.on_view_today ? (
@@ -106,13 +150,17 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
               </span>
             )}
             {animal.conservation_status && (
-              <span className={`rounded-full px-3 py-1 font-medium ${statusColour}`}>
+              <span
+                className={`rounded-full px-3 py-1 font-medium ${statusColour}`}
+              >
                 {animal.conservation_status}
               </span>
             )}
           </div>
 
-          {animal.description && <p className="mt-6 leading-7">{animal.description}</p>}
+          {animal.description && (
+            <p className="mt-6 leading-7">{animal.description}</p>
+          )}
 
           {animal.fun_fact && (
             <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">
@@ -151,9 +199,18 @@ export default async function AnimalDetailPage({ params }: AnimalPageProps) {
             {feedingTimes.length > 0 ? (
               <ul className="mt-3 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white text-zinc-900">
                 {feedingTimes.map((feeding) => (
-                  <li key={feeding.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                    <span className="font-medium">{formatFeedTime(feeding.feed_time)}</span>
-                    {feeding.food && <span className="text-zinc-600">{feeding.food}</span>}
+                  <li
+                    key={feeding.id}
+                    className="flex justify-between gap-4 px-4 py-3 text-sm"
+                  >
+                    <span className="font-medium">
+                      {feeding.day_of_week} -{" "}
+                      {formatFeedTime(feeding.feeding_time)}
+                    </span>
+
+                    {feeding.notes && (
+                      <span className="text-zinc-600">{feeding.notes}</span>
+                    )}
                   </li>
                 ))}
               </ul>
