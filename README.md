@@ -65,13 +65,14 @@ You only need this for a new Supabase project. Our shared project is already set
 
 Open the **SQL Editor** in Supabase and run the files in the `supabase` folder in this order:
 
-1. The animals and zones tables and their sample data
-2. `profiles-and-roles.sql`: a profile with a role for every account
-3. `zone-map-and-search.sql`: map positions for zones and indexes for the animal search
-4. `security-rules.sql`: who can read and change profiles, animals, zones and the photo bucket
-5. The feeding times, staff shifts, favourites and seen list tables
-6. `security-rules-visitor-features.sql`: who can read and change those four tables
-7. `demo-accounts.sql`, after making the two demo accounts (see below)
+1. `tables.sql`: the zones and animals tables with 4 sample zones and 11 sample animals
+2. `storage.sql`: the public `animal-photos` bucket for animal photos
+3. `profiles-and-roles.sql`: a profile with a role for every account
+4. `zone-map-and-search.sql`: map positions for zones and indexes for the animal search
+5. `security-rules.sql`: who can read and change profiles, animals, zones and photos
+6. The feeding times, staff shifts, favourites and seen list tables
+7. `security-rules-visitor-features.sql`: who can read and change those four tables
+8. `demo-accounts.sql`, after making the two demo accounts (see below)
 
 Each file can be run again without breaking anything.
 
@@ -113,29 +114,48 @@ Every line should say PASS. Lines for tables that are not made yet say SKIP. The
 
 ## Pages
 
-| Page            | Who can open it | What it shows                                      |
-| --------------- | --------------- | -------------------------------------------------- |
-| `/animals`      | Everyone        | Animal gallery with search, filters and pages      |
-| `/animals/[id]` | Everyone        | One animal: photo, facts, zone and feeding times   |
-| `/zones`        | Everyone        | Zoo map and the list of zones                      |
-| `/zones/[id]`   | Everyone        | One zone and the animals that live there           |
-| `/admin/zones`  | Admins          | Add, edit and delete zones and set their map spots |
+| Page                       | Who can open it  | What it shows                                                   |
+| -------------------------- | ---------------- | --------------------------------------------------------------- |
+| `/`                        | Everyone         | Home page with links to the animals and zones                   |
+| `/animals`                 | Everyone         | Animal gallery with search, filters and pages                   |
+| `/animals/[id]`            | Everyone         | One animal: photo, facts, zone, feeding times, favourite button |
+| `/zones`                   | Everyone         | Zoo map and the list of zones                                   |
+| `/zones/[id]`              | Everyone         | One zone and the animals that live there                        |
+| `/feeding`                 | Everyone         | Feeding times for every animal                                  |
+| `/login` and `/signup`     | Everyone         | Log in, or make a new account                                   |
+| `/my-zoo`                  | Registered users | Saved favourites and the "seen it" checklist                    |
+| `/admin`                   | Admins           | Dashboard with animal counts and the "on view today" switch     |
+| `/admin/animals/new`       | Admins           | Add an animal with a photo                                      |
+| `/admin/animals/[id]/edit` | Admins           | Edit an animal and its photo                                    |
+| `/admin/zones`             | Admins           | Add, edit and delete zones and set their map spots              |
+| `/admin/feeding`           | Admins           | Add, edit and delete feeding times                              |
+| `/admin/staff`             | Admins           | Add, edit and delete staff shifts                               |
 
 ## API routes
 
-| Method | Route               | Who can use it | What it does                                                                                                                     |
-| ------ | ------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/animals`      | Everyone       | List animals. Accepts `search` (name, species, habitat or diet), `category`, `status`, `zone`, `onView=true`, `page` and `limit` |
-| GET    | `/api/animals/[id]` | Everyone       | One animal with its zone                                                                                                         |
-| POST   | `/api/animals`      | Admins         | Add an animal                                                                                                                    |
-| PUT    | `/api/animals/[id]` | Admins         | Replace all of an animal's details                                                                                               |
-| PATCH  | `/api/animals/[id]` | Admins         | Change some of an animal's details                                                                                               |
-| DELETE | `/api/animals/[id]` | Admins         | Delete an animal                                                                                                                 |
-| GET    | `/api/zones`        | Everyone       | List zones with the number of animals in each                                                                                    |
-| POST   | `/api/zones`        | Admins         | Add a zone                                                                                                                       |
-| GET    | `/api/zones/[id]`   | Everyone       | One zone                                                                                                                         |
-| PUT    | `/api/zones/[id]`   | Admins         | Replace a zone's details                                                                                                         |
-| DELETE | `/api/zones/[id]`   | Admins         | Delete a zone (only if no animals are in it)                                                                                     |
+| Method | Route               | Who can use it   | What it does                                                                                                                     |
+| ------ | ------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/animals`      | Everyone         | List animals. Accepts `search` (name, species, habitat or diet), `category`, `status`, `zone`, `onView=true`, `page` and `limit` |
+| POST   | `/api/animals`      | Admins           | Add an animal                                                                                                                    |
+| GET    | `/api/animals/[id]` | Everyone         | One animal with its zone                                                                                                         |
+| PUT    | `/api/animals/[id]` | Admins           | Replace all of an animal's details                                                                                               |
+| PATCH  | `/api/animals/[id]` | Admins           | Change some of an animal's details                                                                                               |
+| DELETE | `/api/animals/[id]` | Admins           | Delete an animal and its photo                                                                                                   |
+| GET    | `/api/zones`        | Everyone         | List zones with the number of animals in each                                                                                    |
+| POST   | `/api/zones`        | Admins           | Add a zone                                                                                                                       |
+| GET    | `/api/zones/[id]`   | Everyone         | One zone                                                                                                                         |
+| PUT    | `/api/zones/[id]`   | Admins           | Replace a zone's details                                                                                                         |
+| DELETE | `/api/zones/[id]`   | Admins           | Delete a zone (only if no animals are in it)                                                                                     |
+| POST   | `/api/feeding`      | Admins           | Add a feeding time                                                                                                               |
+| PATCH  | `/api/feeding/[id]` | Admins           | Change a feeding time                                                                                                            |
+| DELETE | `/api/feeding/[id]` | Admins           | Delete a feeding time                                                                                                            |
+| POST   | `/api/staff`        | Admins           | Add a staff shift                                                                                                                |
+| PATCH  | `/api/staff/[id]`   | Admins           | Change a staff shift                                                                                                             |
+| DELETE | `/api/staff/[id]`   | Admins           | Delete a staff shift                                                                                                             |
+| POST   | `/api/favorites`    | Registered users | Save an animal as a favourite                                                                                                    |
+| DELETE | `/api/favorites`    | Registered users | Remove a favourite                                                                                                               |
+| POST   | `/api/seen-animals` | Registered users | Tick off an animal as seen                                                                                                       |
+| DELETE | `/api/seen-animals` | Registered users | Untick an animal                                                                                                                 |
 
 Errors come back as JSON with an `error` message and a status code: 400 for bad input, 401 when you need to log in, 403 when you are not an admin, 404 when something does not exist and 409 for a clash, such as a zone name that is already taken.
 
