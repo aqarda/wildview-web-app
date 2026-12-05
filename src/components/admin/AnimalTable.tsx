@@ -2,7 +2,7 @@
 
 /*
  * WildView - Animal Management Table
- * Member 2 - Group 8
+ * Patick Bouley (Member 2) - Group 8
  * December 4, 2026
  *
  * This component displays animal records for administrators.

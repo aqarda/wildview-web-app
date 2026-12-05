@@ -2,14 +2,14 @@
 
 /*
  * WildView - Feeding Schedule Form
- * Member 2 - Group 8
+ * Patick Bouley (Member 2) - Group 8
  * December 4, 2026
  *
- * This form allows administrators to add feeding schedules.
- * It receives the available animal records from the admin page.
+ * This form allows administrators to add or edit feeding schedules.
+ * It receives available animal records and optional feeding information.
  * The administrator selects an animal, weekday, time, and optional notes.
  * The form validates required fields and sends the data to the API.
- * After a successful save, the schedule list is refreshed.
+ * After saving, the schedule information is refreshed.
  */
 
 import { useState } from "react";
@@ -21,8 +21,18 @@ type AnimalOption = {
   name: string;
 };
 
+// Information for an existing feeding schedule.
+type FeedingData = {
+  id: number;
+  animal_id: number;
+  day_of_week: string;
+  feeding_time: string;
+  notes: string | null;
+};
+
 type FeedingFormProps = {
   animals: AnimalOption[];
+  initialFeeding?: FeedingData;
 };
 
 const weekdays = [
@@ -35,14 +45,27 @@ const weekdays = [
   "Sunday",
 ];
 
-export default function FeedingForm({ animals }: FeedingFormProps) {
+export default function FeedingForm({
+  animals,
+  initialFeeding,
+}: FeedingFormProps) {
   const router = useRouter();
 
-  // Store the information entered in the form.
-  const [animalId, setAnimalId] = useState("");
-  const [day, setDay] = useState("");
-  const [time, setTime] = useState("");
-  const [notes, setNotes] = useState("");
+  // Check whether we are adding or editing a feeding schedule.
+  const isEditing = initialFeeding !== undefined;
+
+  // Store the form values. Use existing values when editing.
+  const [animalId, setAnimalId] = useState(
+    initialFeeding?.animal_id.toString() ?? "",
+  );
+
+  const [day, setDay] = useState(initialFeeding?.day_of_week ?? "");
+
+  const [time, setTime] = useState(
+    initialFeeding?.feeding_time.slice(0, 5) ?? "",
+  );
+
+  const [notes, setNotes] = useState(initialFeeding?.notes ?? "");
 
   // Track saving and feedback messages.
   const [saving, setSaving] = useState(false);
@@ -52,7 +75,7 @@ export default function FeedingForm({ animals }: FeedingFormProps) {
   // Enable the button only when required fields are filled in.
   const isValid = animalId !== "" && day !== "" && time !== "";
 
-  // Save a new feeding schedule.
+  // Add a new feeding schedule or update an existing one.
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -65,9 +88,14 @@ export default function FeedingForm({ animals }: FeedingFormProps) {
     setErrorMessage("");
 
     try {
-      // Send the feeding information to our API.
-      const response = await fetch("/api/feeding", {
-        method: "POST",
+      // Choose the API endpoint based on the form action.
+      const url = isEditing
+        ? `/api/feeding/${initialFeeding.id}`
+        : "/api/feeding";
+
+      // POST adds a schedule. PATCH edits an existing schedule.
+      const response = await fetch(url, {
+        method: isEditing ? "PATCH" : "POST",
         headers: {
           "Content-Type": "application/json",
         },
@@ -79,25 +107,33 @@ export default function FeedingForm({ animals }: FeedingFormProps) {
         }),
       });
 
+      // Check whether the API accepted the request.
       if (!response.ok) {
-        throw new Error("Failed to add feeding schedule.");
+        throw new Error("Failed to save feeding schedule.");
       }
 
-      // Clear the form after a successful save.
-      setAnimalId("");
-      setDay("");
-      setTime("");
-      setNotes("");
+      if (isEditing) {
+        // Return to the management page after editing.
+        router.push("/admin/feeding");
+        router.refresh();
+      } else {
+        // Clear the form after adding a schedule.
+        setAnimalId("");
+        setDay("");
+        setTime("");
+        setNotes("");
 
-      setMessage("Feeding schedule added successfully.");
+        setMessage("Feeding schedule added successfully.");
 
-      // Refresh the schedule records displayed on the page.
-      router.refresh();
+        // Refresh the schedule list.
+        router.refresh();
+      }
     } catch (error) {
+      // Display an error if saving fails.
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Something went wrong while adding the schedule.",
+          : "Something went wrong while saving the schedule.",
       );
     } finally {
       setSaving(false);
@@ -109,8 +145,9 @@ export default function FeedingForm({ animals }: FeedingFormProps) {
       onSubmit={handleSubmit}
       className="rounded-lg border border-border bg-surface p-6"
     >
+      {/* Form heading */}
       <h2 className="text-xl font-semibold text-foreground">
-        Add Feeding Schedule
+        {isEditing ? "Edit Feeding Schedule" : "Add Feeding Schedule"}
       </h2>
 
       {/* Animal selection */}
@@ -218,14 +255,28 @@ export default function FeedingForm({ animals }: FeedingFormProps) {
         </p>
       )}
 
-      {/* Submit button */}
-      <button
-        type="submit"
-        disabled={!isValid || saving || animals.length === 0}
-        className="mt-5 cursor-pointer rounded-lg bg-primary px-5 py-2 font-medium text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {saving ? "Saving..." : "Add Feeding"}
-      </button>
+      {/* Submit and cancel buttons */}
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button
+          type="submit"
+          disabled={!isValid || saving || animals.length === 0}
+          className="cursor-pointer rounded-lg bg-primary px-5 py-2 font-medium text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {saving ? "Saving..." : isEditing ? "Save Changes" : "Add Feeding"}
+        </button>
+
+        {/* Only show Cancel when editing. */}
+        {isEditing && (
+          <button
+            type="button"
+            onClick={() => router.push("/admin/feeding")}
+            disabled={saving}
+            className="cursor-pointer rounded-lg border border-border px-5 py-2 font-medium text-foreground hover:bg-gray-100 disabled:opacity-50"
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }

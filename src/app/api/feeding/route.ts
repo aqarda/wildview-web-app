@@ -1,6 +1,6 @@
 /*
  * WildView - Feeding Times API
- * Member 2 - Group 8
+ * Patick Bouley (Member 2) - Group 8
  * December 4, 2026
  *
  * This API allows administrators to create feeding schedules.

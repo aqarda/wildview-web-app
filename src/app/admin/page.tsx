@@ -1,6 +1,6 @@
 /*
  * WildView - Admin Dashboard
- * Member 2 - Group 8
+ * Patick Bouley (Member 2) - Group 8
  * December 4, 2026
  *
  * This page provides the main dashboard for WildView administrators.

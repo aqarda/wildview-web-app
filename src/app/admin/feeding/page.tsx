@@ -1,6 +1,6 @@
 /*
  * WildView - Manage Feeding Times
- * Member 2 - Group 8
+ * Patick Bouley (Member 2) - Group 8
  * December 4, 2026
  *
  * This page displays animal feeding schedules for administrators.
@@ -14,7 +14,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessLevel } from "@/lib/profile";
-import FeedingForm from "@/components/admin/FeedingForm";
+import DeleteFeedingButton from "@/components/admin/DeleteFeedingButton";
+import AddFeedingSection from "@/components/admin/AddFeedingSection";
+import Link from "next/link";
 export const metadata: Metadata = {
   title: "Manage Feeding Times | WildView",
 };
@@ -113,15 +115,9 @@ export default async function ManageFeedingPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      {/* Page heading */}
+      {/* Page heading and collapsible Add Feeding form */}
       <section>
-        <h1 className="text-3xl font-bold text-foreground">
-          Manage Feeding Times
-        </h1>
-
-        <p className="mt-2 text-muted">
-          View and manage scheduled animal feeding sessions.
-        </p>
+        <AddFeedingSection animals={animals ?? []} />
       </section>
 
       {/* Schedule overview */}
@@ -135,11 +131,6 @@ export default async function ManageFeedingPage() {
             {formattedFeedings.length}
           </p>
         </div>
-      </section>
-
-      {/* Add a new feeding schedule */}
-      <section className="mt-10">
-        <FeedingForm animals={animals ?? []} />
       </section>
 
       {/* Feeding schedule records */}
@@ -196,6 +187,23 @@ export default async function ManageFeedingPage() {
                     {feeding.notes && (
                       <p className="mt-3 text-sm text-muted">{feeding.notes}</p>
                     )}
+
+                    {/* Feeding management actions */}
+                    <div className="mt-4 flex flex-wrap items-start gap-3">
+                      {/* Edit the selected schedule */}
+                      <Link
+                        href={`/admin/feeding/${feeding.id}/edit`}
+                        className="inline-block rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
+                      >
+                        Edit
+                      </Link>
+
+                      {/* Delete the selected schedule */}
+                      <DeleteFeedingButton
+                        feedingId={feeding.id}
+                        animalName={feeding.animal_name}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
