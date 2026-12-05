@@ -13,7 +13,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import AnimalTable from "@/components/admin/AnimalTable";
+import AnimalTable from "@/components/admin/animals/AnimalTable";
 import { getAccessLevel } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
 

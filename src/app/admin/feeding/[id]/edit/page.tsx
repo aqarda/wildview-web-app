@@ -14,7 +14,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessLevel } from "@/lib/profile";
-import FeedingForm from "@/components/admin/FeedingForm";
+import FeedingForm from "@/components/admin/feeding/FeedingForm";
 
 // Next.js provides the selected schedule ID through the URL.
 type EditFeedingPageProps = {

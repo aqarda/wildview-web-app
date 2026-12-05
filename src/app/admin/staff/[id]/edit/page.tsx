@@ -14,7 +14,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessLevel } from "@/lib/profile";
-import StaffShiftForm from "@/components/admin/StaffShiftForm";
+import StaffShiftForm from "@/components/admin/staff/StaffShiftForm";
 
 type EditStaffPageProps = {
   params: Promise<{ id: string }>;

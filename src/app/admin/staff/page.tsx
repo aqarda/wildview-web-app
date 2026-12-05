@@ -13,8 +13,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessLevel } from "@/lib/profile";
-import AddStaffShiftSection from "@/components/admin/AddStaffShiftSection";
-import DeleteStaffShiftButton from "@/components/admin/DeleteStaffShiftButton";
+import AddStaffShiftSection from "@/components/admin/staff/AddStaffShiftSection";
+import DeleteStaffShiftButton from "@/components/admin/staff/DeleteStaffShiftButton";
 import Link from "next/link";
 
 export const metadata: Metadata = {

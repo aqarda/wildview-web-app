@@ -14,7 +14,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import DeleteFeedingButton from "@/components/admin/DeleteFeedingButton";
+import DeleteFeedingButton from "@/components/admin/feeding/DeleteFeedingButton";
 
 // Information needed to display each feeding schedule.
 type FeedingTime = {

@@ -12,7 +12,7 @@
  */
 
 import { useState } from "react";
-import StaffShiftForm from "@/components/admin/StaffShiftForm";
+import StaffShiftForm from "@/components/admin/staff/StaffShiftForm";
 
 type ZoneOption = {
   id: number;

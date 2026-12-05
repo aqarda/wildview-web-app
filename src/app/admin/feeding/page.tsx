@@ -15,8 +15,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessLevel } from "@/lib/profile";
-import FeedingScheduleList from "@/components/admin/FeedingScheduleList";
-import AddFeedingSection from "@/components/admin/AddFeedingSection";
+import FeedingScheduleList from "@/components/admin/feeding/FeedingScheduleList";
+import AddFeedingSection from "@/components/admin/feeding/AddFeedingSection";
 export const metadata: Metadata = {
   title: "Manage Feeding Times | WildView",
 };

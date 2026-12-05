@@ -12,7 +12,7 @@
  */
 
 import { useState } from "react";
-import FeedingForm from "@/components/admin/FeedingForm";
+import FeedingForm from "@/components/admin/feeding/FeedingForm";
 
 // Information needed for the animal dropdown.
 type AnimalOption = {

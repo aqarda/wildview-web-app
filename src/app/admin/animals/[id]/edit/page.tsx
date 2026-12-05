@@ -11,7 +11,7 @@
 
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import AnimalForm from "@/components/admin/AnimalForm";
+import AnimalForm from "@/components/admin/animals/AnimalForm";
 import { parseId } from "@/lib/parse-id";
 import { getAccessLevel } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
@@ -56,12 +56,17 @@ const EditAnimalPage = async ({ params }: EditAnimalPageProps) => {
   }
 
   // zones for the dropdown
-  const { data: zones } = await supabase.from("zones").select("id, name").order("name");
+  const { data: zones } = await supabase
+    .from("zones")
+    .select("id, name")
+    .order("name");
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-bold text-foreground">Edit {animal.name}</h1>
-      <p className="mt-2 mb-6 text-muted">Change the details or photo, then save.</p>
+      <p className="mt-2 mb-6 text-muted">
+        Change the details or photo, then save.
+      </p>
 
       <AnimalForm zones={zones ?? []} animal={animal} />
     </div>
