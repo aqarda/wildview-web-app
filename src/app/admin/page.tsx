@@ -160,6 +160,20 @@ export default async function AdminDashboard() {
             </p>
           </Link>
 
+          {/* Link to feeding schedule management */}
+          <Link
+            href="/admin/feeding"
+            className="rounded-lg border border-border bg-surface p-6 transition hover:shadow-md"
+          >
+            <h3 className="text-xl font-semibold text-primary">
+              Manage Feeding Times
+            </h3>
+
+            <p className="mt-2 text-muted">
+              View and manage animal feeding schedules.
+            </p>
+          </Link>
+
           <div className="rounded-lg border border-border bg-surface p-6">
             <h3 className="text-xl font-semibold text-foreground">
               Staff Schedules
