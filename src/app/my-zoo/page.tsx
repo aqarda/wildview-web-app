@@ -15,6 +15,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AnimalCard from "@/components/animals/AnimalCard";
+import SeenChecklist from "@/components/my-zoo/SeenChecklist";
 import type { AnimalSummary } from "@/lib/animals";
 
 export const metadata: Metadata = {
@@ -75,6 +76,31 @@ export default async function MyZooPage() {
       .filter((animal): animal is AnimalSummary => animal !== undefined);
   }
 
+  // Retrieve all animals for the Seen / Not Seen checklist.
+  const { data: checklistAnimals, error: checklistAnimalsError } =
+    await supabase
+      .from("animals")
+      .select("id, name")
+      .order("name", { ascending: true });
+
+  if (checklistAnimalsError) {
+    throw new Error("Failed to load animals for the checklist.");
+  }
+
+  // Retrieve the animals this user has already marked as seen.
+  const { data: seenAnimals, error: seenError } = await supabase
+    .from("seen_animals")
+    .select("animal_id")
+    .eq("user_id", user.id);
+
+  if (seenError) {
+    console.error("Could not load seen animals:", seenError.message);
+    throw new Error("Failed to load seen checklist.");
+  }
+
+  // Convert the seen records into an array of animal IDs.
+  const seenAnimalIds = (seenAnimals ?? []).map((record) => record.animal_id);
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       {/* Page heading */}
@@ -131,6 +157,11 @@ export default async function MyZooPage() {
           </div>
         </section>
       )}
+      {/* Personal Seen / Not Seen animal checklist */}
+      <SeenChecklist
+        animals={checklistAnimals ?? []}
+        initialSeenIds={seenAnimalIds}
+      />
     </div>
   );
 }
