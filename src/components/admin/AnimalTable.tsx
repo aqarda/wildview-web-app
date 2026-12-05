@@ -76,6 +76,44 @@ export default function AnimalTable({ animals }: AnimalTableProps) {
     }
   };
 
+  // Delete an animal after the administrator confirms.
+  const handleDelete = async (id: number, name: string) => {
+    // Ask for confirmation before removing the animal.
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${name}? This cannot be undone.`,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setUpdatingAnimal(id);
+    setErrorMessage("");
+
+    try {
+      // Send the delete request to the existing animal API.
+      const response = await fetch(`/api/animals/${id}`, {
+        method: "DELETE",
+      });
+
+      // Display an error if the deletion was unsuccessful.
+      if (!response.ok) {
+        throw new Error("Failed to delete animal.");
+      }
+
+      // Refresh the dashboard to update the animals and statistics.
+      router.refresh();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while deleting the animal.",
+      );
+    } finally {
+      setUpdatingAnimal(null);
+    }
+  };
+
   // Show a message when there are no animals.
   if (animals.length === 0) {
     return (
@@ -96,17 +134,18 @@ export default function AnimalTable({ animals }: AnimalTableProps) {
 
       <div className="overflow-hidden rounded-lg border border-border bg-surface">
         {/* Headings shown on larger screens */}
-        <div className="hidden grid-cols-3 gap-4 bg-green-100 p-4 font-semibold text-green-950 sm:grid">
+        <div className="hidden grid-cols-4 gap-4 bg-green-100 p-4 font-semibold text-green-950 sm:grid">
           <p>Animal</p>
           <p>Zoo Zone</p>
           <p>On View Today</p>
+          <p>Actions</p>
         </div>
 
         {/* Display each animal */}
         {animals.map((animal) => (
           <div
             key={animal.id}
-            className="grid gap-3 border-t border-border p-4 sm:grid-cols-3 sm:items-center sm:gap-4"
+            className="grid gap-3 border-t border-border p-4 sm:grid-cols-4 sm:items-center sm:gap-4"
           >
             {/* Animal name */}
             <div>
@@ -144,6 +183,20 @@ export default function AnimalTable({ animals }: AnimalTableProps) {
                   : animal.on_view_today
                     ? "On View"
                     : "Not On View"}
+              </button>
+            </div>
+
+            {/* Animal management actions */}
+            <div>
+              <p className="mb-1 text-xs text-muted sm:hidden">Actions</p>
+
+              <button
+                type="button"
+                onClick={() => handleDelete(animal.id, animal.name)}
+                disabled={updatingAnimal !== null}
+                className="cursor-pointer rounded-md border border-red-600 px-3 py-1 text-sm font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {updatingAnimal === animal.id ? "Please wait..." : "Delete"}
               </button>
             </div>
           </div>

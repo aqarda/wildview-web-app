@@ -46,16 +46,16 @@ export default async function AdminDashboard() {
   if (error) {
     throw new Error("Failed to load animal information.");
   }
-  
+
   // Convert the zone relationship into a consistent object.
-const formattedAnimals = (animals ?? []).map((animal) => ({
-  id: animal.id,
-  name: animal.name,
-  on_view_today: animal.on_view_today,
-  zones: Array.isArray(animal.zones)
-    ? (animal.zones[0] ?? null)
-    : animal.zones,
-}));
+  const formattedAnimals = (animals ?? []).map((animal) => ({
+    id: animal.id,
+    name: animal.name,
+    on_view_today: animal.on_view_today,
+    zones: Array.isArray(animal.zones)
+      ? (animal.zones[0] ?? null)
+      : animal.zones,
+  }));
 
   // Calculate the dashboard statistics.
   const totalAnimals = animals?.length ?? 0;
@@ -110,16 +110,31 @@ const formattedAnimals = (animals ?? []).map((animal) => ({
       </section>
 
       {/* Animal management section */}
+
       <section className="mt-10">
-        <h2 className="text-2xl font-semibold text-foreground">
-          Animal Management
-        </h2>
+        {/* Animal management heading and add button */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold text-foreground">
+              Animal Management
+            </h2>
 
-        <p className="mt-2 text-muted">
-          View animal records, update their on-view status, and manage animal
-          information.
-        </p>
+            <p className="mt-2 text-muted">
+              View animal records, update their on-view status, and manage
+              animal information.
+            </p>
+          </div>
 
+          {/* Link to the animal creation form */}
+          <Link
+            href="/admin/animals/new"
+            className="rounded-lg bg-primary px-4 py-2 text-center font-medium text-white transition hover:bg-primary-dark"
+          >
+            + Add Animal
+          </Link>
+        </div>
+
+        {/* Existing animal management grid */}
         <div className="mt-4">
           <AnimalTable animals={formattedAnimals} />
         </div>
