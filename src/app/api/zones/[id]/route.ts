@@ -8,8 +8,9 @@
  * This route handler reads one zone (GET), replaces a zone's details (PUT) and deletes a zone
  * (DELETE). Inputs: the zone id from the address, a JSON body with name, description, map_x and
  * map_y for PUT, and the admin's login cookies for PUT and DELETE. Processing: it checks the id,
- * checks that the user is an admin for PUT and DELETE, checks the body with Zod, then updates or
- * deletes the row in Supabase. Outputs: JSON with the zone or a short message, or an error with
+ * checks that the user is an admin for PUT and DELETE, checks the body with Zod, and before a
+ * delete counts the zone's animals, then updates or deletes the row in Supabase. Outputs: JSON
+ * with the zone or a short message, or an error with
  * status 400, 401, 403, 404, 409 (name taken, or the zone still has animals) or 500.
  */
 import { NextRequest, NextResponse } from "next/server";
