@@ -112,6 +112,16 @@ node --env-file=.env.local scripts/check-security-rules.mjs
 
 Every line should say PASS. Lines for tables that are not made yet say SKIP. The script removes anything it adds.
 
+## Checking concurrent requests
+
+`scripts/concurrent-write-test.mjs` logs in as the admin and sends bursts of 20 requests at the same time to the animal API: the same new animal 20 times, 20 edits to one animal, 20 different animals, 20 deletes, and 20 adds from a guest. It checks that only one copy of the duplicate is saved, nothing crashes and guests are always blocked. It needs `DEMO_ADMIN_EMAIL` and `DEMO_ADMIN_PASSWORD` in `.env.local`. Start the site with `npm run dev`, then run:
+
+```bash
+node --env-file=.env.local scripts/concurrent-write-test.mjs
+```
+
+To test the live site instead, set `APP_URL=https://wildview-web-app.vercel.app` first. Every line should say PASS. The script deletes every animal it adds.
+
 ## Pages
 
 | Page                       | Who can open it  | What it shows                                                   |
