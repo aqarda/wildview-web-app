@@ -122,6 +122,22 @@ node --env-file=.env.local scripts/concurrent-write-test.mjs
 
 To test the live site instead, set `APP_URL=https://wildview-web-app.vercel.app` first. Every line should say PASS. The script deletes every animal it adds.
 
+## Load test
+
+`scripts/load-test.mjs` acts as 20 visitors at once, then 40 visitors at once, opening the home, animals, feeding and zones pages and the public animal and zone API routes. It only reads data, so nothing in the database changes. Start the site with `npm run dev`, then run:
+
+```bash
+node scripts/load-test.mjs
+```
+
+To test the live site instead, add its address:
+
+```bash
+node scripts/load-test.mjs https://wildview-web-app.vercel.app
+```
+
+It prints a table with the success rate and response times for each round, and saves the full results in `scripts/load-test-results`.
+
 ## Pages
 
 | Page                       | Who can open it  | What it shows                                                   |
