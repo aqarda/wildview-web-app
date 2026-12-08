@@ -14,6 +14,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 // Information needed to display an animal.
 export type AdminAnimal = {
@@ -190,14 +191,25 @@ export default function AnimalTable({ animals }: AnimalTableProps) {
             <div>
               <p className="mb-1 text-xs text-muted sm:hidden">Actions</p>
 
-              <button
-                type="button"
-                onClick={() => handleDelete(animal.id, animal.name)}
-                disabled={updatingAnimal !== null}
-                className="cursor-pointer rounded-md border border-red-600 px-3 py-1 text-sm font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {updatingAnimal === animal.id ? "Please wait..." : "Delete"}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Open the animal editing page. */}
+                <Link
+                  href={`/admin/animals/${animal.id}/edit`}
+                  className="inline-block rounded-md bg-primary px-3 py-1 text-sm font-medium text-white transition hover:bg-primary-dark"
+                >
+                  Edit
+                </Link>
+
+                {/* Delete this animal after confirmation. */}
+                <button
+                  type="button"
+                  onClick={() => handleDelete(animal.id, animal.name)}
+                  disabled={updatingAnimal !== null}
+                  className="cursor-pointer rounded-md border border-red-600 px-3 py-1 text-sm font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {updatingAnimal === animal.id ? "Please wait..." : "Delete"}
+                </button>
+              </div>
             </div>
           </div>
         ))}
